@@ -25,8 +25,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.freetime.ssmpc.R
 import com.freetime.ssmpc.PrivacyWebView
+import com.freetime.ssmpc.R
 import com.freetime.ssmpc.ui.theme.SuperSMPTheme
 
 class DonateActivity : ComponentActivity() {
@@ -63,8 +63,10 @@ class DonateWebViewActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         hideSystemBars()
-        val url = intent.getStringExtra("url") ?: "https://nc-wallet.com/pay/60misly"
-        val title = intent.getStringExtra("title") ?: getString(R.string.donate_title)
+        val url =
+            intent.getStringExtra("url") ?: "https://nc-wallet.com/pay/60misly"
+        val title =
+            intent.getStringExtra("title") ?: getString(R.string.donate_title)
 
         setContent {
             SuperSMPTheme {
@@ -123,12 +125,16 @@ class DonatorActivity : ComponentActivity() {
 fun WebViewScreen(
     url: String,
     title: String,
-    onBack: () -> Unit
+    onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val sharedPreferences = remember { context.getSharedPreferences("ssmpc_prefs", Context.MODE_PRIVATE) }
-    val disablePrivateView = sharedPreferences.getBoolean("disable_private_view", false)
-    val openExternalBrowser = sharedPreferences.getBoolean("open_external_browser", false)
+    val sharedPreferences = remember {
+        context.getSharedPreferences("ssmpc_prefs", Context.MODE_PRIVATE)
+    }
+    val disablePrivateView =
+        sharedPreferences.getBoolean("disable_private_view", false)
+    val openExternalBrowser =
+        sharedPreferences.getBoolean("open_external_browser", false)
 
     Scaffold(
         topBar = {
@@ -136,11 +142,15 @@ fun WebViewScreen(
                 title = { Text(title) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back_nav_desc))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription =
+                                stringResource(R.string.back_nav_desc),
+                        )
                     }
-                }
+                },
             )
-        }
+        },
     ) { innerPadding ->
         AndroidView(
             factory = { ctx ->
@@ -151,7 +161,7 @@ fun WebViewScreen(
                     loadUrl(url)
                 }
             },
-            modifier = Modifier.fillMaxSize().padding(innerPadding)
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
         )
     }
 }
@@ -160,7 +170,7 @@ fun WebViewScreen(
 @Composable
 fun DonatorScreen(
     onBack: () -> Unit,
-    context: Context = LocalContext.current
+    context: Context = LocalContext.current,
 ) {
     Scaffold(
         topBar = {
@@ -168,42 +178,44 @@ fun DonatorScreen(
                 title = { Text(stringResource(R.string.supporters_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back_nav_desc))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription =
+                                stringResource(R.string.back_nav_desc),
+                        )
                     }
-                }
+                },
             )
-        }
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(16.dp),
+            modifier =
+                Modifier.fillMaxSize().padding(innerPadding).padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+            verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Text(
                 textAlign = TextAlign.Center,
                 text = stringResource(R.string.DonTXT1),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
             )
 
             Text(
                 textAlign = TextAlign.Center,
                 text = stringResource(R.string.DonTXT2),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
             )
 
             Text(
                 textAlign = TextAlign.Center,
                 text = stringResource(R.string.DonPers),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             Button(
                 onClick = { openDiscordInvite(context) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.JoiOffDisSer))
             }
@@ -212,6 +224,10 @@ fun DonatorScreen(
 }
 
 fun openDiscordInvite(context: Context) {
-    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.com/invite/supersmp"))
+    val webIntent =
+        Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("https://discord.com/invite/supersmp"),
+        )
     context.startActivity(webIntent)
 }

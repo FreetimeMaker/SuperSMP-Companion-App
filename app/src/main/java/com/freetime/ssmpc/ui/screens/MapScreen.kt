@@ -1,13 +1,13 @@
 package com.freetime.ssmpc.ui.screens
 
 import android.content.Context
-import android.os.Bundle
 import android.graphics.Color
+import android.os.Bundle
 import android.view.View
+import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.webkit.WebChromeClient
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -37,7 +37,7 @@ class MapActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     MapScreen(
                         modifier = Modifier.padding(innerPadding),
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -63,7 +63,7 @@ class MapActivity : ComponentActivity() {
 @Composable
 fun MapScreen(
     modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null
+    onBack: (() -> Unit)? = null,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         AndroidView(
@@ -88,21 +88,23 @@ fun MapScreen(
                         mediaPlaybackRequiresUserGesture = false
                         userAgentString = WebSettings.getDefaultUserAgent(ctx)
                     }
-                    android.webkit.CookieManager.getInstance().setAcceptCookie(true)
-                    android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                    android.webkit.CookieManager.getInstance()
+                        .setAcceptCookie(true)
+                    android.webkit.CookieManager.getInstance()
+                        .setAcceptThirdPartyCookies(this, true)
                     loadUrl("https://map.supersmp.fun/")
                 }
             },
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
 
         if (onBack != null) {
             Button(
                 onClick = onBack,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp)
-                    .fillMaxWidth()
+                modifier =
+                    Modifier.align(Alignment.BottomCenter)
+                        .padding(16.dp)
+                        .fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.go_back))
             }

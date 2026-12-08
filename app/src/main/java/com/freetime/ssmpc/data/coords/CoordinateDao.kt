@@ -11,9 +11,7 @@ interface CoordinateDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCoordinate(coordinate: CoordinateEntity)
 
-    @Delete
-    suspend fun deleteCoordinate(coordinate: CoordinateEntity)
+    @Delete suspend fun deleteCoordinate(coordinate: CoordinateEntity)
 
-    @Update
-    suspend fun updateCoordinate(coordinate: CoordinateEntity)
+    @Update suspend fun updateCoordinate(coordinate: CoordinateEntity)
 }

@@ -32,7 +32,7 @@ class ServerCommandActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     ServerCommandScreen(
                         modifier = Modifier.padding(innerPadding),
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -58,74 +58,82 @@ class ServerCommandActivity : ComponentActivity() {
 @Composable
 fun ServerCommandScreen(
     modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null
+    onBack: (() -> Unit)? = null,
 ) {
-    val basicCommands = listOf(
-        stringResource(R.string.server_basic_cmd_1),
-        stringResource(R.string.server_basic_cmd_2),
-        stringResource(R.string.server_basic_cmd_3),
-        stringResource(R.string.server_basic_cmd_4),
-        stringResource(R.string.server_basic_cmd_5),
-        stringResource(R.string.server_basic_cmd_6),
-        stringResource(R.string.server_basic_cmd_7),
-        stringResource(R.string.server_basic_cmd_8),
-        stringResource(R.string.server_basic_cmd_9),
-        stringResource(R.string.server_basic_cmd_10),
-        stringResource(R.string.server_basic_cmd_11),
-        stringResource(R.string.server_basic_cmd_12),
-        stringResource(R.string.server_basic_cmd_13),
-        stringResource(R.string.server_basic_cmd_14),
-        stringResource(R.string.server_basic_cmd_15),
-        stringResource(R.string.server_basic_cmd_16),
-        stringResource(R.string.server_basic_cmd_17),
-        stringResource(R.string.server_basic_cmd_18)
-    )
+    val basicCommands =
+        listOf(
+            stringResource(R.string.server_basic_cmd_1),
+            stringResource(R.string.server_basic_cmd_2),
+            stringResource(R.string.server_basic_cmd_3),
+            stringResource(R.string.server_basic_cmd_4),
+            stringResource(R.string.server_basic_cmd_5),
+            stringResource(R.string.server_basic_cmd_6),
+            stringResource(R.string.server_basic_cmd_7),
+            stringResource(R.string.server_basic_cmd_8),
+            stringResource(R.string.server_basic_cmd_9),
+            stringResource(R.string.server_basic_cmd_10),
+            stringResource(R.string.server_basic_cmd_11),
+            stringResource(R.string.server_basic_cmd_12),
+            stringResource(R.string.server_basic_cmd_13),
+            stringResource(R.string.server_basic_cmd_14),
+            stringResource(R.string.server_basic_cmd_15),
+            stringResource(R.string.server_basic_cmd_16),
+            stringResource(R.string.server_basic_cmd_17),
+            stringResource(R.string.server_basic_cmd_18),
+        )
 
-    val economyCommands = listOf(
-        stringResource(R.string.server_econ_cmd_1),
-        stringResource(R.string.server_econ_cmd_2),
-        stringResource(R.string.server_econ_cmd_3),
-        stringResource(R.string.server_econ_cmd_4),
-        stringResource(R.string.server_econ_cmd_5)
-    )
+    val economyCommands =
+        listOf(
+            stringResource(R.string.server_econ_cmd_1),
+            stringResource(R.string.server_econ_cmd_2),
+            stringResource(R.string.server_econ_cmd_3),
+            stringResource(R.string.server_econ_cmd_4),
+            stringResource(R.string.server_econ_cmd_5),
+        )
 
-    val landClaimCommands = listOf(
-        stringResource(R.string.server_land_cmd_1),
-        stringResource(R.string.server_land_cmd_2),
-        stringResource(R.string.server_land_cmd_3),
-        stringResource(R.string.server_land_cmd_4),
-        stringResource(R.string.server_land_cmd_5),
-        stringResource(R.string.server_land_cmd_6),
-        stringResource(R.string.server_land_cmd_7),
-        stringResource(R.string.server_land_cmd_8)
-    )
+    val landClaimCommands =
+        listOf(
+            stringResource(R.string.server_land_cmd_1),
+            stringResource(R.string.server_land_cmd_2),
+            stringResource(R.string.server_land_cmd_3),
+            stringResource(R.string.server_land_cmd_4),
+            stringResource(R.string.server_land_cmd_5),
+            stringResource(R.string.server_land_cmd_6),
+            stringResource(R.string.server_land_cmd_7),
+            stringResource(R.string.server_land_cmd_8),
+        )
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        modifier =
+            modifier
+                .fillMaxSize()
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
             text = stringResource(R.string.server_commands_title),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.align(Alignment.CenterHorizontally)
+            modifier = Modifier.align(Alignment.CenterHorizontally),
         )
 
         // Basic Commands
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+            colors =
+                CardDefaults.cardColors(
+                    containerColor =
+                        MaterialTheme.colorScheme.surfaceContainerHighest,
+                ),
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             ) {
                 Text(
                     text = stringResource(R.string.server_basic_commands_title),
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 basicCommands.forEach { command ->
@@ -137,15 +145,20 @@ fun ServerCommandScreen(
         // Economy Commands
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+            colors =
+                CardDefaults.cardColors(
+                    containerColor =
+                        MaterialTheme.colorScheme.surfaceContainerHighest,
+                ),
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             ) {
                 Text(
-                    text = stringResource(R.string.server_economy_commands_title),
+                    text =
+                        stringResource(R.string.server_economy_commands_title),
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 economyCommands.forEach { command ->
@@ -157,15 +170,22 @@ fun ServerCommandScreen(
         // Land Claim Commands
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+            colors =
+                CardDefaults.cardColors(
+                    containerColor =
+                        MaterialTheme.colorScheme.surfaceContainerHighest,
+                ),
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             ) {
                 Text(
-                    text = stringResource(R.string.server_land_claim_commands_title),
+                    text =
+                        stringResource(
+                            R.string.server_land_claim_commands_title,
+                        ),
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 landClaimCommands.forEach { command ->
@@ -177,7 +197,7 @@ fun ServerCommandScreen(
         if (onBack != null) {
             Button(
                 onClick = onBack,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.go_back))
             }

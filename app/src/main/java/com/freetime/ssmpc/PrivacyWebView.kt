@@ -63,35 +63,41 @@ class PrivacyWebView(context: Context, attrs: AttributeSet? = null) :
         }
     }
 
-    private inner class PrivacyClient(private val context: Context, private val webView: WebView) : WebViewClient() {
+    private inner class PrivacyClient(
+        private val context: Context,
+        private val webView: WebView,
+    ) : WebViewClient() {
 
-        private val blockedHosts = listOf(
-            "google-analytics.com",
-            "doubleclick.net",
-            "facebook.net",
-            "googletagmanager.com",
-            "adservice.google.com",
-            "ads.yahoo.com",
-            "bing.com/track"
-        )
+        private val blockedHosts =
+            listOf(
+                "google-analytics.com",
+                "doubleclick.net",
+                "facebook.net",
+                "googletagmanager.com",
+                "adservice.google.com",
+                "ads.yahoo.com",
+                "bing.com/track",
+            )
 
         override fun shouldOverrideUrlLoading(
             view: WebView?,
-            request: WebResourceRequest?
+            request: WebResourceRequest?,
         ): Boolean {
             val url = request?.url?.toString() ?: return false
-            
+
             // Open in external browser if setting is enabled
             if (openLinksInExternalBrowser) {
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                 context.startActivity(intent)
                 return true
             }
-            
+
             val scheme = request.url.scheme?.lowercase()
             if (scheme != "http" && scheme != "https") {
                 return try {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, request.url))
+                    context.startActivity(
+                        Intent(Intent.ACTION_VIEW, request.url),
+                    )
                     true
                 } catch (e: Exception) {
                     false
@@ -104,11 +110,14 @@ class PrivacyWebView(context: Context, attrs: AttributeSet? = null) :
         @SuppressLint("NewApi")
         override fun shouldInterceptRequest(
             view: WebView?,
-            request: WebResourceRequest?
+            request: WebResourceRequest?,
         ): WebResourceResponse? {
 
-            val url = request?.url ?: return super.shouldInterceptRequest(view, request)
-            val host = url.host ?: return super.shouldInterceptRequest(view, request)
+            val url =
+                request?.url
+                    ?: return super.shouldInterceptRequest(view, request)
+            val host =
+                url.host ?: return super.shouldInterceptRequest(view, request)
 
             // Block trackers only if private view is enabled
             if (!disablePrivateView && blockedHosts.any { host.contains(it) }) {

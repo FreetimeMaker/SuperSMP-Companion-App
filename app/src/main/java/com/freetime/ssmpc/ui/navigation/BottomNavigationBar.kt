@@ -4,9 +4,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.PinDrop
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.PinDrop
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -17,19 +17,48 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.freetime.ssmpc.R
 
-
 @Composable
 fun BottomNavigationBar(navController: NavController) {
-    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
-    val items = listOf(
-        BottomNavItem("home", stringResource(R.string.nav_home), Icons.Default.Home),
-        BottomNavItem("coords", stringResource(R.string.nav_coords), Icons.Default.PinDrop),
-        BottomNavItem("servercmd", stringResource(R.string.nav_cmds), Icons.Default.Terminal),
-        BottomNavItem("links", stringResource(R.string.nav_links), Icons.Default.Link),
-        BottomNavItem("shop", stringResource(R.string.nav_shop), Icons.Default.ShoppingCart),
-        BottomNavItem("map", stringResource(R.string.nav_map), Icons.Default.Map),
-        BottomNavItem("settings", stringResource(R.string.nav_settings), Icons.Default.Settings)
-    )
+    val currentRoute =
+        navController.currentBackStackEntryAsState().value?.destination?.route
+    val items =
+        listOf(
+            BottomNavItem(
+                "home",
+                stringResource(R.string.nav_home),
+                Icons.Default.Home,
+            ),
+            BottomNavItem(
+                "coords",
+                stringResource(R.string.nav_coords),
+                Icons.Default.PinDrop,
+            ),
+            BottomNavItem(
+                "servercmd",
+                stringResource(R.string.nav_cmds),
+                Icons.Default.Terminal,
+            ),
+            BottomNavItem(
+                "links",
+                stringResource(R.string.nav_links),
+                Icons.Default.Link,
+            ),
+            BottomNavItem(
+                "shop",
+                stringResource(R.string.nav_shop),
+                Icons.Default.ShoppingCart,
+            ),
+            BottomNavItem(
+                "map",
+                stringResource(R.string.nav_map),
+                Icons.Default.Map,
+            ),
+            BottomNavItem(
+                "settings",
+                stringResource(R.string.nav_settings),
+                Icons.Default.Settings,
+            ),
+        )
 
     NavigationBar {
         items.forEach { item ->
@@ -52,5 +81,5 @@ private fun navigate(navController: NavController, route: String) {
 data class BottomNavItem(
     val route: String,
     val title: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
 )

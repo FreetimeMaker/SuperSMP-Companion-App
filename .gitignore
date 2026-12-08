@@ -46,3 +46,4 @@ local.properties
 .vscode
 *.apk.idsig
 .zencoder
+node_modules/

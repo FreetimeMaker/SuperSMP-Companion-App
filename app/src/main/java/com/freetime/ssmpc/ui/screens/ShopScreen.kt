@@ -32,7 +32,7 @@ class ShopActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     ShopScreen(
                         modifier = Modifier.padding(innerPadding),
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -58,7 +58,7 @@ class ShopActivity : ComponentActivity() {
 @Composable
 fun ShopScreen(
     modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null
+    onBack: (() -> Unit)? = null,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         AndroidView(
@@ -68,16 +68,16 @@ fun ShopScreen(
                     loadUrl("https://store.supersmp.fun")
                 }
             },
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
 
         if (onBack != null) {
             Button(
                 onClick = onBack,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp)
-                    .fillMaxWidth()
+                modifier =
+                    Modifier.align(Alignment.BottomCenter)
+                        .padding(16.dp)
+                        .fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.go_back))
             }

@@ -15,23 +15,23 @@ import androidx.navigation.NavHost
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.freetime.ssmpc.ui.screens.HomeScreen
-import com.freetime.ssmpc.ui.screens.ServerCommandScreen
-import com.freetime.ssmpc.ui.screens.LinksScreen
-import com.freetime.ssmpc.ui.screens.ShopScreen
-import com.freetime.ssmpc.ui.screens.MapScreen
-import com.freetime.ssmpc.ui.screens.SettingsScreen
 import com.freetime.ssmpc.ui.screens.CoordinatesScreen
+import com.freetime.ssmpc.ui.screens.HomeScreen
+import com.freetime.ssmpc.ui.screens.LinksScreen
+import com.freetime.ssmpc.ui.screens.MapScreen
+import com.freetime.ssmpc.ui.screens.ServerCommandScreen
+import com.freetime.ssmpc.ui.screens.SettingsScreen
+import com.freetime.ssmpc.ui.screens.ShopScreen
 
 @Composable
 fun SuperSMPNavigation(
     navController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     NavHost(
         navController = navController,
         startDestination = "home",
-        modifier = modifier
+        modifier = modifier,
     ) {
         composable("home") {
             HomeScreen()

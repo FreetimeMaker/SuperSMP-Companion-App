@@ -9,13 +9,16 @@ import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
 
 class ServerStatusRepository {
-    private val client = HttpClient(OkHttp) {
-        install(ContentNegotiation) {
-            json(Json {
-                ignoreUnknownKeys = true
-            })
+    private val client =
+        HttpClient(OkHttp) {
+            install(ContentNegotiation) {
+                json(
+                    Json {
+                        ignoreUnknownKeys = true
+                    },
+                )
+            }
         }
-    }
 
     suspend fun getServerStatus(ip: String): McSrvStatResponse {
         return client.get("https://api.mcsrvstat.us/3/$ip").body()

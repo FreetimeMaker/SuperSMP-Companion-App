@@ -8,7 +8,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class ServerStatusViewModel(private val repository: ServerStatusRepository = ServerStatusRepository()) : ViewModel() {
+class ServerStatusViewModel(
+    private val repository: ServerStatusRepository = ServerStatusRepository(),
+) : ViewModel() {
     private val _status = MutableStateFlow<McSrvStatResponse?>(null)
     val status: StateFlow<McSrvStatResponse?> = _status
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
     <string name="theme_settings_title">主题设置</string>
     <string name="force_dark_mode">强制深色模式</string>
@@ -10,7 +10,9 @@
     <string name="DonViaOxaPay">通过OxaPay捐款</string>
     <string name="DonViaBTC">通过比特币捐款</string>
     <string name="DonPers">还没有人捐款。</string>
-    <string name="DonTXT2">如果您想帮助维护这款应用以及许多其他应用，请进行捐款，并在我的Discord服务器上提交一张帖子，注明您的姓名以及您所使用的捐款平台。这样，我就会把您的名字列在这里。</string>
+    <string
+        name="DonTXT2"
+    >如果您想帮助维护这款应用以及许多其他应用，请进行捐款，并在我的Discord服务器上提交一张帖子，注明您的姓名以及您所使用的捐款平台。这样，我就会把您的名字列在这里。</string>
     <string name="DonViaLTC">通过Litecoin捐款</string>
     <string name="DonViaETH">通过Ethereum捐款</string>
     <string name="DonViaUSDT">通过USDT捐款</string>

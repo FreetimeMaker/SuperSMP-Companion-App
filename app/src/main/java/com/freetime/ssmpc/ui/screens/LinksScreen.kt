@@ -41,7 +41,7 @@ class LinksActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     LinksScreen(
                         modifier = Modifier.padding(innerPadding),
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -67,69 +67,80 @@ class LinksActivity : ComponentActivity() {
 @Composable
 fun LinksScreen(
     modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null
+    onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            .verticalScroll(rememberScrollState()),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
             text = stringResource(R.string.links_section_title),
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onBackground
+            color = MaterialTheme.colorScheme.onBackground,
         )
         Button(
-            onClick = { 
+            onClick = {
                 openSuperSMPDiscord(context)
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.links_discord))
         }
         Button(
             onClick = {
-                context.startActivity(Intent(context, Vote1Activity::class.java))
+                context.startActivity(
+                    Intent(context, Vote1Activity::class.java),
+                )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.links_vote_1))
         }
         Button(
             onClick = {
-                context.startActivity(Intent(context, Vote2Activity::class.java))
+                context.startActivity(
+                    Intent(context, Vote2Activity::class.java),
+                )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.links_vote_2))
         }
         Button(
             onClick = {
-                context.startActivity(Intent(context, Vote3Activity::class.java))
+                context.startActivity(
+                    Intent(context, Vote3Activity::class.java),
+                )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.links_vote_3))
         }
         Button(
             onClick = {
-                context.startActivity(Intent(context, Vote4Activity::class.java))
+                context.startActivity(
+                    Intent(context, Vote4Activity::class.java),
+                )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.links_vote_4))
         }
         Button(
             onClick = {
-                context.startActivity(Intent(context, Vote5Activity::class.java))
+                context.startActivity(
+                    Intent(context, Vote5Activity::class.java),
+                )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.links_vote_5))
         }
@@ -137,7 +148,7 @@ fun LinksScreen(
         if (onBack != null) {
             Button(
                 onClick = onBack,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.go_back))
             }
@@ -146,10 +157,11 @@ fun LinksScreen(
 }
 
 private fun openSuperSMPDiscord(context: Context) {
-    val webIntent = Intent(
-        Intent.ACTION_VIEW,
-        "https://discord.com/invite/supersmp".toUri()
-    )
+    val webIntent =
+        Intent(
+            Intent.ACTION_VIEW,
+            "https://discord.com/invite/supersmp".toUri(),
+        )
     context.startActivity(webIntent)
 }
 
@@ -158,12 +170,12 @@ class Vote1Activity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         hideSystemUI()
         setContent {
-
             SuperSMPTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     WebViewScreen(
-                        url = "https://servers-minecraft.net/server-supersmp.25578",
-                        onBack = { finish() }
+                        url =
+                            "https://servers-minecraft.net/server-supersmp.25578",
+                        onBack = { finish() },
                     )
                 }
             }
@@ -178,27 +190,26 @@ class Vote1Activity : ComponentActivity() {
     }
 
     private fun hideSystemUI() {
-        window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_FULLSCREEN
-                )
+        window.decorView.systemUiVisibility =
+            (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_FULLSCREEN)
     }
 }
+
 class Vote2Activity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         hideSystemUI()
         setContent {
-
             SuperSMPTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     WebViewScreen(
                         url = "https://topminecraftservers.org/vote/34919",
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -213,17 +224,15 @@ class Vote2Activity : ComponentActivity() {
     }
 
     private fun hideSystemUI() {
-        window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_FULLSCREEN
-                )
+        window.decorView.systemUiVisibility =
+            (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_FULLSCREEN)
     }
 }
-
 
 class Vote3Activity : ComponentActivity() {
 
@@ -231,12 +240,11 @@ class Vote3Activity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         hideSystemUI()
         setContent {
-
             SuperSMPTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     WebViewScreen(
                         url = "https://minecraft-mp.com/server/338350/vote/",
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -251,14 +259,13 @@ class Vote3Activity : ComponentActivity() {
     }
 
     private fun hideSystemUI() {
-        window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_FULLSCREEN
-                )
+        window.decorView.systemUiVisibility =
+            (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_FULLSCREEN)
     }
 }
 
@@ -267,12 +274,11 @@ class Vote4Activity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         hideSystemUI()
         setContent {
-
             SuperSMPTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     WebViewScreen(
                         url = "https://minecraft-mp.com/server/338350/vote/",
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -287,14 +293,13 @@ class Vote4Activity : ComponentActivity() {
     }
 
     private fun hideSystemUI() {
-        window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_FULLSCREEN
-                )
+        window.decorView.systemUiVisibility =
+            (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_FULLSCREEN)
     }
 }
 
@@ -303,12 +308,12 @@ class Vote5Activity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         hideSystemUI()
         setContent {
-
             SuperSMPTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     WebViewScreen(
-                        url = "https://minecraftbestservers.com/server-supersmp.4269/vote",
-                        onBack = { finish() }
+                        url =
+                            "https://minecraftbestservers.com/server-supersmp.4269/vote",
+                        onBack = { finish() },
                     )
                 }
             }
@@ -323,24 +328,22 @@ class Vote5Activity : ComponentActivity() {
     }
 
     private fun hideSystemUI() {
-        window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        or View.SYSTEM_UI_FLAG_FULLSCREEN
-                )
+        window.decorView.systemUiVisibility =
+            (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_FULLSCREEN)
     }
 }
 
 @Composable
 fun WebViewScreen(
     url: String,
-    onBack: () -> Unit
+    onBack: () -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
-
         AndroidView(
             factory = { ctx ->
                 PrivacyWebView(ctx).apply {
@@ -349,15 +352,15 @@ fun WebViewScreen(
                     loadUrl(url)
                 }
             },
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
 
         Button(
             onClick = onBack,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(16.dp)
-                .fillMaxWidth()
+            modifier =
+                Modifier.align(Alignment.BottomCenter)
+                    .padding(16.dp)
+                    .fillMaxWidth(),
         ) {
             Text(stringResource(R.string.links_back_to_links_page))
         }

@@ -37,7 +37,7 @@ class SettingsActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     SettingsScreen(
                         modifier = Modifier.padding(innerPadding),
-                        onBack = { finish() }
+                        onBack = { finish() },
                     )
                 }
             }
@@ -63,7 +63,7 @@ class SettingsActivity : ComponentActivity() {
 @Composable
 fun SettingsScreen(
     modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null
+    onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val sharedPreferences = remember {
@@ -71,73 +71,99 @@ fun SettingsScreen(
     }
 
     var disablePrivateView by remember {
-        mutableStateOf(sharedPreferences.getBoolean("disable_private_view", false))
+        mutableStateOf(
+            sharedPreferences.getBoolean("disable_private_view", false),
+        )
     }
 
     var openExternalBrowser by remember {
-        mutableStateOf(sharedPreferences.getBoolean("open_external_browser", false))
+        mutableStateOf(
+            sharedPreferences.getBoolean("open_external_browser", false),
+        )
     }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Button(
                 onClick = {
-                    context.startActivity(Intent(context, DonateActivity::class.java))
+                    context.startActivity(
+                        Intent(context, DonateActivity::class.java),
+                    )
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             ) {
                 Text(stringResource(R.string.open_donation_screen))
             }
             Button(
                 onClick = {
-                    context.startActivity(Intent(context, ChangeLogActivity::class.java))
+                    context.startActivity(
+                        Intent(context, ChangeLogActivity::class.java),
+                    )
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             ) {
                 Text(stringResource(R.string.open_change_log))
             }
         }
 
-        com.freetime.ssmpc.NotificationPermissionHelper(modifier = Modifier.fillMaxWidth())
+        com.freetime.ssmpc.NotificationPermissionHelper(
+            modifier = Modifier.fillMaxWidth(),
+        )
 
-        Text(text = stringResource(R.string.webview_settings_title), style = MaterialTheme.typography.headlineSmall)
+        Text(
+            text = stringResource(R.string.webview_settings_title),
+            style = MaterialTheme.typography.headlineSmall,
+        )
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+            colors =
+                CardDefaults.cardColors(
+                    containerColor =
+                        MaterialTheme.colorScheme.surfaceContainerHighest,
+                ),
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 SettingsToggle(
                     title = stringResource(R.string.disable_private_view),
-                    subtitle = stringResource(R.string.disable_private_view_subtitle),
+                    subtitle =
+                        stringResource(R.string.disable_private_view_subtitle),
                     checked = disablePrivateView,
                     onCheckedChange = {
                         disablePrivateView = it
-                        sharedPreferences.edit().putBoolean("disable_private_view", it).apply()
-                    }
+                        sharedPreferences
+                            .edit()
+                            .putBoolean("disable_private_view", it)
+                            .apply()
+                    },
                 )
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                 SettingsToggle(
                     title = stringResource(R.string.open_external_browser),
-                    subtitle = stringResource(R.string.open_external_browser_subtitle),
+                    subtitle =
+                        stringResource(R.string.open_external_browser_subtitle),
                     checked = openExternalBrowser,
                     onCheckedChange = {
                         openExternalBrowser = it
-                        sharedPreferences.edit().putBoolean("open_external_browser", it).apply()
-                    }
+                        sharedPreferences
+                            .edit()
+                            .putBoolean("open_external_browser", it)
+                            .apply()
+                    },
                 )
             }
         }
@@ -150,12 +176,12 @@ fun SettingsToggle(
     subtitle: String? = null,
     checked: Boolean,
     enabled: Boolean = true,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
@@ -163,14 +189,14 @@ fun SettingsToggle(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         Switch(
             checked = checked,
             enabled = enabled,
-            onCheckedChange = onCheckedChange
+            onCheckedChange = onCheckedChange,
         )
     }
 }

@@ -8,13 +8,31 @@ import com.freetime.ssmpc.data.coords.CoordinateEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-class CoordinatesViewModel(application: Application) : AndroidViewModel(application) {
-    private val dao = CoordinateDatabase.getDatabase(application).coordinateDao()
+class CoordinatesViewModel(application: Application) :
+    AndroidViewModel(application) {
+    private val dao =
+        CoordinateDatabase.getDatabase(application).coordinateDao()
     val allCoordinates: Flow<List<CoordinateEntity>> = dao.getAllCoordinates()
 
-    fun addCoordinate(name: String, x: Double, y: Double, z: Double, dimension: String, description: String) {
+    fun addCoordinate(
+        name: String,
+        x: Double,
+        y: Double,
+        z: Double,
+        dimension: String,
+        description: String,
+    ) {
         viewModelScope.launch {
-            dao.insertCoordinate(CoordinateEntity(name = name, x = x, y = y, z = z, dimension = dimension, description = description))
+            dao.insertCoordinate(
+                CoordinateEntity(
+                    name = name,
+                    x = x,
+                    y = y,
+                    z = z,
+                    dimension = dimension,
+                    description = description,
+                ),
+            )
         }
     }
 
