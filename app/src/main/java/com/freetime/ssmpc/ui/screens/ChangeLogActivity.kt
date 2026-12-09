@@ -89,6 +89,14 @@ fun ReleaseCard(
 fun ChangeLogScreen(onBack: () -> Unit) {
     val releases =
         listOf(
+            "v2.0.2" to
+                listOf(
+                    stringResource(R.string.changelog_v2_0_2_1),
+                    stringResource(R.string.changelog_v2_0_2_2),
+                    stringResource(R.string.changelog_v2_0_2_3),
+                    stringResource(R.string.changelog_v2_0_2_4),
+                    stringResource(R.string.changelog_v2_0_2_5),
+                ),
             "v2.0.1" to
                 listOf(
                     "Made the Texts inside the Glass Buttons more readable",

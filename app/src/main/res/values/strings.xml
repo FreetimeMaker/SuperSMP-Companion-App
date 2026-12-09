@@ -288,6 +288,21 @@
 
     <!-- Changelog and defaults extracted from Kotlin -->
     <string
+        name="changelog_v2_0_2_1"
+    >Redesigned the app and bottom navigation with Material 3 Expressive</string>
+    <string
+        name="changelog_v2_0_2_2"
+    >Light and dark mode follow your system settings automatically</string>
+    <string
+        name="changelog_v2_0_2_3"
+    >Added update and changelog notifications from GitHub and F-Droid</string>
+    <string
+        name="changelog_v2_0_2_4"
+    >Updated donation links and fixed the Luma Store download link</string>
+    <string
+        name="changelog_v2_0_2_5"
+    >Updated the Simplified Chinese translation</string>
+    <string
         name="changelog_v2_0_0_1"
     >Added Liquid Glass throughout the app</string>
     <string
