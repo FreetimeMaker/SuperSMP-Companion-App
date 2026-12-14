@@ -10,6 +10,6 @@ data class CoordinateEntity(
     val x: Double,
     val y: Double,
     val z: Double,
-    val dimension: String = "Overworld",
+    val dimension: String,
     val description: String = "",
 )

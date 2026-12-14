@@ -372,4 +372,16 @@
         name="changelog_v1_6_0_2"
     >Added something where you can save your Coordinates</string>
     <string name="coordinate_default_dimension">Overworld</string>
+    <string name="changelog_bullet">• %1$s</string>
+    <string name="wallet_network_only">%1$s (%2$s only)</string>
+    <string name="wallet_token_or_nft">Every %1$s based Token or NFT</string>
+    <string name="wallet_address_label">Wallet address</string>
+    <string
+        name="changelog_v2_0_1_1"
+    >Made the Texts inside the Glass Buttons more readable</string>
+    <string
+        name="changelog_v2_0_1_2"
+    >Migrated everything to Glass Buttons</string>
+    <string name="changelog_v2_0_1_3">Updated Donation Screen</string>
+    <string name="changelog_v2_0_1_4">Fixed the Map (hopefully now)</string>
 </resources>

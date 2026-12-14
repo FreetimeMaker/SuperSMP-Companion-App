@@ -15,7 +15,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -60,76 +59,104 @@ class WalletAddressActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletAddressScreen(onBack: () -> Unit) {
-    val context = LocalContext.current
     val walletAddresses =
         listOf(
-            "BTC (BTC only)" to "1DsCAVrzvGokrzXpe6YR33QuTo5EppiKRE",
-            "ETH (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDT (Tron only)" to "TKUNwoQMyLuJzUzWPKwA7yw4qujz2Pz6gS",
-            "USDT (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDT (Polygon only)" to
+            walletNetworkLabel("BTC", "BTC") to
+                "1DsCAVrzvGokrzXpe6YR33QuTo5EppiKRE",
+            walletNetworkLabel("ETH", "ETH") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDT (BSC only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDT (SOL only)" to "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
-            "USDT (TON only)" to
+            walletNetworkLabel("USDT", "Tron") to
+                "TKUNwoQMyLuJzUzWPKwA7yw4qujz2Pz6gS",
+            walletNetworkLabel("USDT", "ETH") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("USDT", "Polygon") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("USDT", "BSC") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("USDT", "SOL") to
+                "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
+            walletNetworkLabel("USDT", "TON") to
                 "UQANB5nn0Oinom7IFkbClwRWRpK2zfal6sO11988Y85AamDS",
-            "USDT (Optimism only)" to
+            walletNetworkLabel("USDT", "Optimism") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDC (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDC (Polygon only)" to
+            walletNetworkLabel("USDC", "ETH") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDC (BSC only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDC (SOL only)" to "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
-            "USDC (Arbitrum only)" to
+            walletNetworkLabel("USDC", "Polygon") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDC (Optimism only)" to
+            walletNetworkLabel("USDC", "BSC") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "SHIB (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "SHIB (BSC only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "CTC (Polygon only)" to
+            walletNetworkLabel("USDC", "SOL") to
+                "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
+            walletNetworkLabel("USDC", "Arbitrum") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "BNB (BSC only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "SOL (SOL only)" to "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
-            "ROX (SOL only)" to "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
-            "ROX (Polygon only)" to
+            walletNetworkLabel("USDC", "Optimism") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "ROX (BSC only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "PEPE (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "DAI (BEP only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "DAI (Polygon only)" to
+            walletNetworkLabel("SHIB", "ETH") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "DAI (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "TRON (Tron only)" to "TKUNwoQMyLuJzUzWPKwA7yw4qujz2Pz6gS",
-            "TRON (BEP only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "LTC (LTC only)" to "LU2ERRXKTeKnzpuieQcpsBteViEY7ff5Wg",
-            "Bitcoin Cash (BCH only)" to
+            walletNetworkLabel("SHIB", "BSC") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("CTC", "Polygon") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("BNB", "BSC") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("SOL", "SOL") to
+                "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
+            walletNetworkLabel("ROX", "SOL") to
+                "6K6gpBF9nyrSL2vzSaFDZgAJQurkoEzPGtK67WAg6FjX",
+            walletNetworkLabel("ROX", "Polygon") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("ROX", "BSC") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("PEPE", "ETH") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("DAI", "BEP") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("DAI", "Polygon") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("DAI", "ETH") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("TRON", "Tron") to
+                "TKUNwoQMyLuJzUzWPKwA7yw4qujz2Pz6gS",
+            walletNetworkLabel("TRON", "BEP") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("LTC", "LTC") to
+                "LU2ERRXKTeKnzpuieQcpsBteViEY7ff5Wg",
+            walletNetworkLabel("Bitcoin Cash", "BCH") to
                 "qz5klapp9c4kq97psu5rg7sq9quu3vcv7qan8dn6ts",
-            "DOGE (DOGE only)" to "DFZtQ1SedQFGijrR7LJ55RFBNFVQpbGULn",
-            "DOGE (BEP only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "TON (TON only)" to
+            walletNetworkLabel("DOGE", "DOGE") to
+                "DFZtQ1SedQFGijrR7LJ55RFBNFVQpbGULn",
+            walletNetworkLabel("DOGE", "BEP") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("TON", "TON") to
                 "UQANB5nn0Oinom7IFkbClwRWRpK2zfal6sO11988Y85AamDS",
-            "DOGE (BEP only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "POL (Polygon only)" to
+            walletNetworkLabel("DOGE", "BEP") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "POL (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "HSH (BEP only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "ARB (Arbitrum only)" to
+            walletNetworkLabel("POL", "Polygon") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "Optimism (Optimism only)" to
+            walletNetworkLabel("POL", "ETH") to
                 "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "USDS (ETH only)" to "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
-            "Every SOL based Token or NFT" to
+            walletNetworkLabel("HSH", "BEP") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("ARB", "Arbitrum") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("Optimism", "Optimism") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            walletNetworkLabel("USDS", "ETH") to
+                "0x3d3eee5b542975839d2dccbf2f97139debc711bc",
+            stringResource(R.string.wallet_token_or_nft, "SOL") to
                 "8xB5kxQMHr44czWYdNZTrwvho17SW23KEnAMxe7V85RR",
-            "Every ETH based Token or NFT" to
+            stringResource(R.string.wallet_token_or_nft, "ETH") to
                 "0xba8bBaE3168062699E668Be7d99AB10B790aB467",
-            "Monad (ETH only)" to "0xba8bBaE3168062699E668Be7d99AB10B790aB467",
-            "Every BASE based Token or NFT" to
+            walletNetworkLabel("Monad", "ETH") to
+                "0xba8bBaE3168062699E668Be7d99AB10B790aB467",
+            stringResource(R.string.wallet_token_or_nft, "BASE") to
                 "0xba8bBaE3168062699E668Be7d99AB10B790aB467",
             "SUI" to
                 "0x366f1e1d6d404351cbf9836494206aab43264fd60228b15c06e275bd7b161b78",
-            "Every POL based Token or NFT" to
+            stringResource(R.string.wallet_token_or_nft, "POL") to
                 "0xba8bBaE3168062699E668Be7d99AB10B790aB467",
-            "HYPE (ETH only)" to "0xba8bBaE3168062699E668Be7d99AB10B790aB467",
+            walletNetworkLabel("HYPE", "ETH") to
+                "0xba8bBaE3168062699E668Be7d99AB10B790aB467",
             "XMR" to
                 "49szz88CqMWGgyDxp7VqvBS62pGLQcV4YPSBHcLwtxAXLz1Wngf8vW6is4w13Au7C2RovrTiJQaGDV5VBhFnyMBsM44Pn2P",
             "DASH" to "Xhr4Nirm7AZVtSF8ovsy5nEeXhS8Tv24pV",
@@ -173,6 +200,10 @@ fun WalletAddressScreen(onBack: () -> Unit) {
 }
 
 @Composable
+private fun walletNetworkLabel(asset: String, network: String): String =
+    stringResource(R.string.wallet_network_only, asset, network)
+
+@Composable
 fun WalletAddressCard(name: String, address: String) {
     val context = LocalContext.current
     Card(
@@ -206,7 +237,7 @@ fun WalletAddressCard(name: String, address: String) {
                             as ClipboardManager
                     val clip =
                         android.content.ClipData.newPlainText(
-                            "wallet_address",
+                            context.getString(R.string.wallet_address_label),
                             address,
                         )
                     clipboard.setPrimaryClip(clip)

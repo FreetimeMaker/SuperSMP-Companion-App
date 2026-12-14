@@ -76,7 +76,7 @@ fun ReleaseCard(
 
             details.forEach { line ->
                 Text(
-                    text = "• $line",
+                    text = stringResource(R.string.changelog_bullet, line),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -99,10 +99,10 @@ fun ChangeLogScreen(onBack: () -> Unit) {
                 ),
             "v2.0.1" to
                 listOf(
-                    "Made the Texts inside the Glass Buttons more readable",
-                    "Migrated everything to Glass Buttons",
-                    "Updated Donation Screen",
-                    "Fixed the Map (hopefully now)",
+                    stringResource(R.string.changelog_v2_0_1_1),
+                    stringResource(R.string.changelog_v2_0_1_2),
+                    stringResource(R.string.changelog_v2_0_1_3),
+                    stringResource(R.string.changelog_v2_0_1_4),
                 ),
             "v2.0.0" to
                 listOf(
